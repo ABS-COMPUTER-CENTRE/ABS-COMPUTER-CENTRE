@@ -842,7 +842,7 @@
 
                   <button type="submit" id="submit-btn" class="btn-submit">Submit Admission Enquiry</button>
 
-                  <a href="https://wa.me/918082625317?text=Hello%20ABS%20Computer%20Centre%2C%20I%20want%20to%20know%20about%20courses" target="_blank" rel="noopener" class="btn-wa-form">Chat on WhatsApp</a>
+                  <a href="https://wa.me/918082625317?text=Hello%20ABS%20Computer%20Centre%2C%20I%20want%20to%20know%20about%20courses" target="_blank" rel="noopener" class="btn-wa-form">Chat on WhatsApp: 8082625317</a>
                 </form>
               </div>
 
@@ -1190,6 +1190,7 @@
       if (name.length < 2) {
         errorBoxEl.textContent = "Please enter your full name (at least 2 characters).";
         errorBoxEl.classList.remove("hidden");
+        errorBoxEl.scrollIntoView({ behavior: "smooth", block: "center" });
         document.getElementById("student-name").focus();
         return;
       }
@@ -1197,9 +1198,19 @@
       if (phone.length < 10) {
         errorBoxEl.textContent = "Please enter a valid 10-digit mobile or WhatsApp number.";
         errorBoxEl.classList.remove("hidden");
+        errorBoxEl.scrollIntoView({ behavior: "smooth", block: "center" });
         document.getElementById("student-phone").focus();
         return;
       }
+
+      // Open WhatsApp with the enquiry details (reaches ABS directly, no setup needed)
+      const waText = "New Admission Enquiry%0A"
+        + "Name: " + encodeURIComponent(name) + "%0A"
+        + "Mobile: " + encodeURIComponent(phone) + "%0A"
+        + "Course: " + encodeURIComponent(course) + "%0A"
+        + "Batch: " + encodeURIComponent(batch)
+        + (notes ? "%0ANotes: " + encodeURIComponent(notes) : "");
+      window.open("https://wa.me/918082625317?text=" + waText, "_blank");
 
       submitBtnEl.disabled = true;
       submitBtnEl.textContent = "Submitting Enquiry...";
@@ -1234,8 +1245,9 @@
 
       successBoxEl.textContent = syncedRemote
         ? `Thank you, ${name}. Your enquiry for ${course} has been sent to our Jammu admissions desk.`
-        : `Thank you, ${name}. Your enquiry for ${course} (${batch}) has been recorded.`;
+        : `Thank you, ${name}. Your enquiry for ${course} is ready. Please tap Send in WhatsApp to complete it.`;
       successBoxEl.classList.remove("hidden");
+      successBoxEl.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
     function openWebhookModal() {
